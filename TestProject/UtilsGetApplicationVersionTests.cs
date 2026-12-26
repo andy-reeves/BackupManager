@@ -17,11 +17,11 @@ namespace TestProject;
 public sealed class UtilsGetApplicationVersionTests
 {
     [Theory]
-    [InlineData("1.6.2", ApplicationType.Bazarr)]
+    [InlineData("1.6.3", ApplicationType.Bazarr)]
     [InlineData("1.43.6.11212", ApplicationType.PlexPass)]
     [InlineData("2.7.0.5723", ApplicationType.Prowlarr)]
-    [InlineData("7.0.3.10918", ApplicationType.Radarr)]
-    [InlineData("5.1.3", ApplicationType.SABnzbd)]
+    [InlineData("7.1.2.11103", ApplicationType.Radarr)]
+    [InlineData("5.2.0", ApplicationType.SABnzbd)]
     [InlineData("4.0.20.3014", ApplicationType.Sonarr)]
     public void GetVersionNumber(string expectedInstalledVersionNumber, ApplicationType applicationType)
     {
@@ -35,7 +35,7 @@ public sealed class UtilsGetApplicationVersionTests
 public sealed class UtilsGetVersionSABnzbd
 {
     [Theory]
-    [InlineData("5.1.3", ApplicationType.SABnzbd)]
+    [InlineData("5.2.0", ApplicationType.SABnzbd)]
     public void GetLatestVersionNumber(string expectedVersionNumber, ApplicationType applicationType, string branchName = "master")
     {
         Assert.Equal(expectedVersionNumber, Utils.GetLatestApplicationVersionNumber(applicationType, branchName));
@@ -47,8 +47,8 @@ public sealed class UtilsGetVersionSABnzbd
 public sealed class UtilsGetVersionProwlarr
 {
     [Theory]
-    [InlineData("3.1.0", ApplicationType.Prowlarr)]
-    [InlineData("3.1.0", ApplicationType.Prowlarr, "develop")]
+    [InlineData("3.2.1", ApplicationType.Prowlarr)]
+    [InlineData("3.3.0", ApplicationType.Prowlarr, "develop")]
     public void GetLatestVersionNumber(string expectedVersionNumber, ApplicationType applicationType, string branchName = "master")
     {
         Assert.Equal(expectedVersionNumber, Utils.GetLatestApplicationVersionNumber(applicationType, branchName));
@@ -66,8 +66,8 @@ public sealed class UtilsGetVersionPlex
     }
 
     [Theory]
-    [InlineData("1.43.5.11079", ApplicationType.Plex)]
-    [InlineData("1.43.0.10467", ApplicationType.PlexPass)]
+    [InlineData("1.43.6.11212", ApplicationType.Plex)]
+    [InlineData("1.43.6.11212", ApplicationType.PlexPass)]
     public void GetLatestVersionNumber(string expectedVersionNumber, ApplicationType applicationType, string branchName = "master")
     {
         if (applicationType != ApplicationType.PlexPass || Utils.Config.PlexToken.HasValue())
@@ -80,7 +80,7 @@ public sealed class UtilsGetVersionPlex
 public sealed class UtilsGetVersionBazarr
 {
     [Theory]
-    [InlineData("1.6.2", ApplicationType.Bazarr)]
+    [InlineData("1.6.3", ApplicationType.Bazarr)]
     public void GetLatestVersionNumber(string expectedVersionNumber, ApplicationType applicationType, string branchName = "master")
     {
         Assert.Equal(expectedVersionNumber, Utils.GetLatestApplicationVersionNumber(applicationType, branchName));
