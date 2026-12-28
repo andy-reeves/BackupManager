@@ -49,7 +49,7 @@ public sealed class UtilsUnitTests
         var linksDeleted = Utils.DeleteBrokenSymbolicLinks(directoryToCheck, false).ToArray();
         Assert.Empty(linksDeleted);
         Directory.Delete(directoryToTarget);
-        linksDeleted = Utils.DeleteBrokenSymbolicLinks(directoryToCheck, false).ToArray();
+        linksDeleted = [.. Utils.DeleteBrokenSymbolicLinks(directoryToCheck, false)];
         _ = Assert.Single(linksDeleted);
         if (Directory.Exists(directoryToCheck)) _ = Utils.Directory.Delete(directoryToCheck);
         if (Directory.Exists(directoryParent)) _ = Utils.Directory.Delete(directoryParent);

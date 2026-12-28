@@ -1185,8 +1185,8 @@ internal sealed partial class Main : Form
         DisableControlsForAsyncTasks(ct);
         Utils.LogWithPushover(BackupAction.General, $"Scanning {count} files for changed directories");
 
-        ReadyToScan(new FileSystemWatcherEventArgs(mediaBackup.BackupFiles.OrderBy(static f => f.LastWriteTime).TakeLast(count).ToArray()), SearchOption.AllDirectories,
-            true, ct);
+        ReadyToScan(new FileSystemWatcherEventArgs([.. mediaBackup.BackupFiles.OrderBy(static f => f.LastWriteTime).TakeLast(count)]), SearchOption.AllDirectories, true,
+            ct);
         ResetAllControls();
         UpdateUI_Tick(null, null);
         UpdateMediaFilesCountDisplay();

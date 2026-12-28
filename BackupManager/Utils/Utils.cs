@@ -553,7 +553,7 @@ internal static partial class Utils
     {
         ArgumentException.ThrowIfNullOrEmpty(diskName);
         var terminatedDiskName = EnsurePathHasATerminatingSeparator(diskName);
-        return directories.Where(dir => dir.StartsWithIgnoreCase(terminatedDiskName)).ToArray();
+        return [.. directories.Where(dir => dir.StartsWithIgnoreCase(terminatedDiskName))];
     }
 
     internal static void Wait(int howManyMillisecondsToWait)

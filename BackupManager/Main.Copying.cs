@@ -50,7 +50,7 @@ internal sealed partial class Main
         UpdateStatusLabel(ct, Resources.Saved);
         var filesStillNotOnBackupDisk = mediaBackup.GetBackupFilesWithDiskEmpty();
         var text = string.Empty;
-        var stillNotOnBackupDisk = filesStillNotOnBackupDisk as BackupFile[] ?? filesStillNotOnBackupDisk.ToArray();
+        var stillNotOnBackupDisk = filesStillNotOnBackupDisk as BackupFile[] ?? [.. filesStillNotOnBackupDisk];
 
         if (stillNotOnBackupDisk.Length > 0)
             text = string.Format(Resources.CopyFilesStillToCopy, stillNotOnBackupDisk.Length, stillNotOnBackupDisk.Sum(static p => p.Length).SizeSuffix());

@@ -173,8 +173,10 @@ internal sealed partial class Main
 
     private string[] FiltersToDelete()
     {
-        return Enumerable.ToArray(mediaBackup.Config.FilesToDelete
-            .Select(static filter => filter.StartsWithIgnoreCase("^") ? filter : $"^{filter.Replace(".", @"\.").Replace("*", ".*").Replace("?", ".")}$").ToList());
+        return Enumerable.ToArray([
+            .. mediaBackup.Config.FilesToDelete.Select(static filter =>
+                filter.StartsWithIgnoreCase("^") ? filter : $"^{filter.Replace(".", @"\.").Replace("*", ".*").Replace("?", ".")}$")
+        ]);
     }
 
     /// <summary>
@@ -434,7 +436,7 @@ internal sealed partial class Main
             // only update the last full scan date if ProcessFiles returned True
             if (updateLastFullScan) mediaBackup.UpdateLastFullScan();
         }
-        RemoveOrDeleteFiles(mediaBackup.BackupFiles.Where(static b => !b.Flag).ToArray());
+        RemoveOrDeleteFiles([.. mediaBackup.BackupFiles.Where(static b => !b.Flag)]);
         mediaBackup.Save(ct);
         UpdateMediaFilesCountDisplay();
     }

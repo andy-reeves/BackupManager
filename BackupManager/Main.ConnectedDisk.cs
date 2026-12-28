@@ -208,7 +208,7 @@ internal sealed partial class Main
             return null;
         }
         UpdateMediaFilesCountDisplay();
-        RemoveOrDeleteFiles(mediaBackup.BackupFiles.Where(static b => b.Deleted && b.Disk.HasNoValue()).ToArray());
+        RemoveOrDeleteFiles([.. mediaBackup.BackupFiles.Where(static b => b.Deleted && b.Disk.HasNoValue())]);
         mediaBackup.Save(ct);
         UpdateStatusLabel(Resources.Saved);
 

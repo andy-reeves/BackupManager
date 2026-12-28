@@ -125,7 +125,7 @@ internal sealed class ConcurrentSet<T> : ISet<T>
     /// <exception cref="T:System.ArgumentNullException"><paramref name="other" /> is null.</exception>
     public void IntersectWith(IEnumerable<T> other)
     {
-        var enumerable = other as IList<T> ?? other.ToArray();
+        var enumerable = other as IList<T> ?? [.. other];
 
         foreach (var item in this.Where(item => !enumerable.Contains(item)))
         {
@@ -167,7 +167,7 @@ internal sealed class ConcurrentSet<T> : ISet<T>
     /// <exception cref="T:System.ArgumentNullException"><paramref name="other" /> is null.</exception>
     public bool IsSubsetOf(IEnumerable<T> other)
     {
-        var enumerable = other as IList<T> ?? other.ToArray();
+        var enumerable = other as IList<T> ?? [.. other];
         return this.AsParallel().All(enumerable.Contains);
     }
 
@@ -195,7 +195,7 @@ internal sealed class ConcurrentSet<T> : ISet<T>
     /// <exception cref="T:System.ArgumentNullException"><paramref name="other" /> is null.</exception>
     public bool IsProperSupersetOf(IEnumerable<T> other)
     {
-        var enumerable = other as IList<T> ?? other.ToArray();
+        var enumerable = other as IList<T> ?? [.. other];
         return Count != enumerable.Count && IsSupersetOf(enumerable);
     }
 
@@ -209,7 +209,7 @@ internal sealed class ConcurrentSet<T> : ISet<T>
     /// <exception cref="T:System.ArgumentNullException"><paramref name="other" /> is null.</exception>
     public bool IsProperSubsetOf(IEnumerable<T> other)
     {
-        var enumerable = other as IList<T> ?? other.ToArray();
+        var enumerable = other as IList<T> ?? [.. other];
         return Count != enumerable.Count && IsSubsetOf(enumerable);
     }
 
@@ -236,7 +236,7 @@ internal sealed class ConcurrentSet<T> : ISet<T>
     /// <exception cref="T:System.ArgumentNullException"><paramref name="other" /> is null.</exception>
     public bool SetEquals(IEnumerable<T> other)
     {
-        var enumerable = other as IList<T> ?? other.ToArray();
+        var enumerable = other as IList<T> ?? [.. other];
         return Count == enumerable.Count && enumerable.AsParallel().All(Contains);
     }
 

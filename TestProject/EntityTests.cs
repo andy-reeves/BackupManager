@@ -152,7 +152,7 @@ public sealed class EntityTests
             backupFile.Deleted = false;
             IEnumerable<BackupFile> d = mediaBackup.GetBackupFilesWithDiskEmpty();
             Assert.NotNull(d);
-            var collection = d as BackupFile[] ?? d.ToArray();
+            var collection = d as BackupFile[] ?? [.. d];
             _ = Assert.Single(collection);
 
             foreach (var file in collection)

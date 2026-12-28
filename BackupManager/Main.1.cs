@@ -458,7 +458,7 @@ internal sealed partial class Main
         Utils.TraceIn();
         var numberOfDays = config.BackupDiskDaysToReportSinceFilesChecked;
         var files = mediaBackup.BackupFiles.Where(p => p.DiskCheckedTime.HasValue && p.DiskCheckedTime.Value.AddDays(numberOfDays) < DateTime.Today);
-        var backupFiles = files as BackupFile[] ?? files.ToArray();
+        var backupFiles = files as BackupFile[] ?? [.. files];
         var disks = backupFiles.GroupBy(static p => p.Disk).Select(static p => p.First());
 
         foreach (var disk in disks)
