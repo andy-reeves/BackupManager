@@ -265,7 +265,8 @@ internal static partial class Utils
 
     private static string GitHubVersionNumberParser(string versionUrl, string startsWith, string splitOn, int indexToReturn)
     {
-        var task = Task.Run(() => _client.GetStringAsync(versionUrl));
+        HttpClient client = new();
+        var task = Task.Run(() => client.GetStringAsync(versionUrl));
         task.Wait();
         var response = task.Result;
         var lines = response.Split(["\r\n", "\r", "\n"], StringSplitOptions.None);
@@ -572,8 +573,9 @@ internal static partial class Utils
 
         try
         {
+            HttpClient client = new();
             var pushoverLimitsAddress = $"{PUSHOVER_LIMITS_URL}?token={pushoverAppToken}";
-            var task = Task.Run(() => _client.GetAsync(pushoverLimitsAddress));
+            var task = Task.Run(() => client.GetAsync(pushoverLimitsAddress));
             task.Wait();
             var response = task.Result;
             _ = response.EnsureSuccessStatusCode();
@@ -717,8 +719,8 @@ internal static partial class Utils
 
         try
         {
-            _client.Timeout = TimeSpan.FromMilliseconds(timeout);
-            var task = Task.Run(() => _client.GetAsync(url));
+            HttpClient client = new() { Timeout = TimeSpan.FromMilliseconds(timeout) };
+            var task = Task.Run(() => client.GetAsync(url));
             task.Wait();
             var response = task.Result;
             returnValue = response.StatusCode == HttpStatusCode.OK;
