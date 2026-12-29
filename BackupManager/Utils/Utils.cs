@@ -183,6 +183,8 @@ internal static partial class Utils
 
     private static readonly HttpClient _client = new();
 
+    private static readonly HttpClient _client2 = new(new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(5) }) { Timeout = Timeout.InfiniteTimeSpan };
+
     /// <summary>
     ///     We use this to pad our logging messages
     /// </summary>
@@ -206,6 +208,10 @@ internal static partial class Utils
     private static bool _alreadySendingPushoverMessage;
 
     private static bool _sentAlertForLowPushoverMessages;
+
+    private static readonly HttpClient _gitHubVersionNumberParserClient = new();
+
+    private static readonly HttpClient _pushoverServiceAvailableClient = new();
 
     static Utils()
     {
@@ -265,8 +271,7 @@ internal static partial class Utils
 
     private static string GitHubVersionNumberParser(string versionUrl, string startsWith, string splitOn, int indexToReturn)
     {
-        HttpClient client = new();
-        var task = Task.Run(() => client.GetStringAsync(versionUrl));
+        var task = Task.Run(() => _gitHubVersionNumberParserClient.GetStringAsync(versionUrl));
         task.Wait();
         var response = task.Result;
         var lines = response.Split(["\r\n", "\r", "\n"], StringSplitOptions.None);
@@ -573,9 +578,8 @@ internal static partial class Utils
 
         try
         {
-            HttpClient client = new();
             var pushoverLimitsAddress = $"{PUSHOVER_LIMITS_URL}?token={pushoverAppToken}";
-            var task = Task.Run(() => client.GetAsync(pushoverLimitsAddress));
+            var task = Task.Run(() => _pushoverServiceAvailableClient.GetAsync(pushoverLimitsAddress));
             task.Wait();
             var response = task.Result;
             _ = response.EnsureSuccessStatusCode();
@@ -715,21 +719,19 @@ internal static partial class Utils
     /// <returns>True if success code returned</returns>
     internal static bool UrlExists(string url, int timeout)
     {
-        var returnValue = false;
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps)) return false;
 
         try
         {
-            HttpClient client = new() { Timeout = TimeSpan.FromMilliseconds(timeout) };
-            var task = Task.Run(() => client.GetAsync(url));
-            task.Wait();
-            var response = task.Result;
-            returnValue = response.StatusCode == HttpStatusCode.OK;
+            using var cts = new CancellationTokenSource(timeout);
+            using var request = new HttpRequestMessage(HttpMethod.Get, uri);
+            using var response = _client2.Send(request, HttpCompletionOption.ResponseHeadersRead, cts.Token);
+            return response.StatusCode == HttpStatusCode.OK;
         }
-        catch
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException)
         {
-            // ignored
+            return false; // unreachable or timed out
         }
-        return returnValue;
     }
 
     /// <summary>

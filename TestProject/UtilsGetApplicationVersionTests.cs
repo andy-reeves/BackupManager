@@ -19,7 +19,7 @@ public sealed class UtilsGetApplicationVersionTests
     [Theory]
     [InlineData("1.6.3", ApplicationType.Bazarr)]
     [InlineData("1.43.6.11212", ApplicationType.PlexPass)]
-    [InlineData("2.7.0.5723", ApplicationType.Prowlarr)]
+    [InlineData("3.2.1.5871", ApplicationType.Prowlarr)]
     [InlineData("7.1.2.11103", ApplicationType.Radarr)]
     [InlineData("5.2.0", ApplicationType.SABnzbd)]
     [InlineData("4.0.20.3014", ApplicationType.Sonarr)]
