@@ -57,6 +57,8 @@ internal static partial class Utils
     private const int FILE_FLAG_BACKUP_SEMANTICS = 0x02000000;
 
     private const int OPEN_EXISTING = 3;
+    /* Standard file formats for Sonarr, Radarr, Prowlarr, Bazarr and SABnzbd.
+     These are used to rename files and folders to a standard format so they can be backed up and restored easily.
 
     internal const string STANDARD_MOVIE_FORMAT = "{Movie Title} " + //
                                                   "({Release Year}) " + //
@@ -88,6 +90,7 @@ internal static partial class Utils
     internal const string SPECIALS_FOLDER_FORMAT = "Specials";
 
     internal const string MULTI_EPISODE_STYLE = "PrefixedRange"; //s01e01-e03
+    */
 
     // ReSharper disable once IdentifierTypo
     internal const string REMUX = "Remux";
